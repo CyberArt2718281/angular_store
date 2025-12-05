@@ -60,10 +60,13 @@
         justify-content: space-between;
 
         align-items: center;
+        &:last-child {
+         padding-bottom: 0;
+        }
         padding-bottom: 15px;
         box-sizing: border-box;
         border-bottom: 1px solid #e7f1e8;
-
+        gap: 20px;
         .favorite__img {
           img {
             width: 100px;
@@ -79,13 +82,13 @@
           font-family: $montserrat-regular;
           font-size: 20px;
           color: $second-color;
-          width: 567px;
-          max-width: 567px;
+          width: 440px;
+          max-width: 500px;
           margin-right: 20px;
         }
 
         .favorite__price {
-          margin-right: 193px;
+          margin-right: 40px;
           font-family: $montserrat-semiBold;
           font-size: 22px;
           white-space: nowrap;
@@ -97,7 +100,11 @@
           width: 160px;
           min-width: 160px;
           font-size: 18px;
-          margin-right: 60px;
+          margin-right: 20px;
+          btn{
+            width: 160px;
+            height: 53px;
+          }
         }
 
         svg {

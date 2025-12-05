@@ -62,10 +62,9 @@
   &:checked {
     background-color: $white;
     border-color: #519057;
-
   }
   &:checked + span , &:checked + label {
-    color: #519057 !important;
+    color: #519057 ;
   }
 
   &:checked::after {

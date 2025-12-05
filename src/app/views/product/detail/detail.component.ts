@@ -20,7 +20,7 @@ import {AuthService} from "../../../core/auth/auth.service";
 export class DetailComponent implements OnInit, OnDestroy {
   private _destroy$: Subject<void> = new Subject<void>();
   count: number = 1;
-
+  isLogged: boolean = false;
   constructor(private router: Router, private productService: ProductService, private activatedRoute: ActivatedRoute,
               private cartService: CartService, private toastService: ToastService, private favoriteService: FavoriteService,
               private authService: AuthService) {
@@ -29,6 +29,7 @@ export class DetailComponent implements OnInit, OnDestroy {
   product!: ProductType;
 
   ngOnInit(): void {
+
     this.activatedRoute.params.subscribe(params => {
       this.productService.getProduct(params['url'])
         .pipe(takeUntil(this._destroy$))
@@ -68,6 +69,8 @@ export class DetailComponent implements OnInit, OnDestroy {
 
         });
     });
+
+    this.isLogged = this.authService.getIsLoggedIn();
   }
 
 

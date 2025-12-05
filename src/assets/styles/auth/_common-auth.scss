@@ -1,5 +1,6 @@
 @import "../variables";
 @import "../mixins";
+
 .form {
 
 
@@ -31,6 +32,7 @@
         gap: 10px;
         margin-bottom: 30px;
         cursor: pointer;
+
         .form__checkbox {
           @include input-checkbox;
         }
@@ -38,11 +40,9 @@
 
 
       .form__checkbox-label {
-
         word-break: break-word;
         font-size: 16px;
-        color: $second-color;
-
+        color: $second-color !important;
         cursor: pointer;
         user-select: none;
       }

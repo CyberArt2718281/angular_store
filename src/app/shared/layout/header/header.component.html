@@ -104,6 +104,7 @@
             <a
               routerLink="/favorite"
               class="header__info-action"
+              *ngIf="isLogged"
             >
               <img
                 src="/assets/images/header/like.svg"
@@ -175,4 +176,3 @@
   </div>
 </header>
 
-<p-toast position="bottom-center"></p-toast>
