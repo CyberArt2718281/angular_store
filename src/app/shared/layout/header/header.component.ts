@@ -29,7 +29,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   searchField = new FormControl();
   showedSearch: boolean = false;
 
-
   constructor(private authService: AuthService, private router: Router, private toastService: ToastService, private cartService: CartService, private productService: ProductService,
              ) {
     this.isLogged = this.authService.getIsLoggedIn();

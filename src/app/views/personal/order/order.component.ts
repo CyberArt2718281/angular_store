@@ -114,6 +114,7 @@ export class OrderComponent implements OnInit {
                 }
                 this.orderForm.setValue(paramToUpdate);
                 this.deliveryType = dataUser.deliveryType ? dataUser.deliveryType : this.DeliveryType.self;
+                this.updateDeliveryTypeValidation();
               },
               error: (err: HttpErrorResponse) => {
                 if (err.error && err.error.hasOwnProperty("message")) {
@@ -140,7 +141,7 @@ export class OrderComponent implements OnInit {
   }
 
   createOrder() {
-    this.orderForm.markAllAsTouched();
+
     if (this.orderForm.valid
       && this.orderForm.value.firstName
       && this.orderForm.value.lastName
@@ -197,6 +198,7 @@ export class OrderComponent implements OnInit {
         })
 
     } else {
+      this.orderForm.markAllAsTouched();
       this.toastService.showToast('info', "Заполните все поля", "Обязательно заполните все выделенные поля, чтобы создать заказ!", 3000)
     }
   }
@@ -208,6 +210,10 @@ export class OrderComponent implements OnInit {
 
   closeModal() {
     this.visible = false;
-    this.router.navigate(['/orders']);
+    if (this.authService.getIsLoggedIn()) {
+      this.router.navigate(['/orders']);
+    } else {
+      this.router.navigate(['/']);
+    }
   }
 }

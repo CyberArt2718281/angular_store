@@ -17,7 +17,7 @@ export class ProductService {
     return this.http.get<ProductType[]>(environment.api + '/products/best')
   }
 
-  getProducts(activeParams: ActiveParamsType): Observable<{ totalCount: number, pages: number, items: ProductType[] }> {
+  getProducts(activeParams?: ActiveParamsType): Observable<{ totalCount: number, pages: number, items: ProductType[] }> {
     return this.http.get<{ totalCount: number, pages: number, items: ProductType[] }>(environment.api + '/products', {
       params: activeParams
     })

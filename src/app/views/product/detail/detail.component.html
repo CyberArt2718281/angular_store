@@ -223,6 +223,7 @@
           <button
             class="btn detail__btn_transparent transparent"
             (click)="updateFavorite()"
+            *ngIf="isLogged"
           >
             <svg
               *ngIf="!product.isInFavorite"
@@ -260,12 +261,14 @@
 
           <button
             class="btn detail__btn"
+            [style]="{'width': this.isLogged ? '290px' : '100%'}"
             *ngIf="!this.product.countInCart"
             (click)="addToCart()"
           >В корзину
           </button>
           <button
             class="btn transparent btn-in-cart detail__btn"
+            [style]="{'width': this.isLogged ? '307px' : '100%'}"
             *ngIf="this.product.countInCart"
             (click)="removeFromCart()"
           >

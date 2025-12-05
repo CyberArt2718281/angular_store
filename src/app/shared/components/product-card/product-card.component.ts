@@ -1,15 +1,15 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { ProductType } from '../../../../types/product/ProductType.type';
-import { environment } from '../../../../environments/environment';
-import { CartService } from '../../services/cart.service';
-import { Subject, takeUntil } from 'rxjs';
-import { ToastService } from '../../services/toast.service';
-import { CartType } from '../../../../types/cart/product-cart.type';
-import { DefaultResponseType } from '../../../../types/common/DefaultResponse.type';
-import { FavoriteType } from '../../../../types/personal/favorite/favorite.type';
-import { AuthService } from '../../../core/auth/auth.service';
-import { Router } from '@angular/router';
-import { FavoriteService } from '../../services/favorite.service';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {ProductType} from '../../../../types/product/ProductType.type';
+import {environment} from '../../../../environments/environment';
+import {CartService} from '../../services/cart.service';
+import {Subject, takeUntil} from 'rxjs';
+import {ToastService} from '../../services/toast.service';
+import {CartType} from '../../../../types/cart/product-cart.type';
+import {DefaultResponseType} from '../../../../types/common/DefaultResponse.type';
+import {FavoriteType} from '../../../../types/personal/favorite/favorite.type';
+import {AuthService} from '../../../core/auth/auth.service';
+import {Router} from '@angular/router';
+import {FavoriteService} from '../../services/favorite.service';
 
 @Component({
   selector: 'product-card',
@@ -18,9 +18,10 @@ import { FavoriteService } from '../../services/favorite.service';
 })
 export class ProductCardComponent implements OnInit, OnDestroy {
   @Input() product!: ProductType;
-  @Input() isShowLight!: boolean;
   @Input() countInCart: number | undefined = 0;
-
+  count: number = 1;
+  @Input() isShowLight!: boolean;
+  isLogged: boolean = false;
   private _destroyed$ = new Subject<void>();
   protected readonly environment = environment;
 
@@ -32,9 +33,9 @@ export class ProductCardComponent implements OnInit, OnDestroy {
     private favoriteService: FavoriteService
   ) {}
 
-  count: number = 1;
 
   ngOnInit(): void {
+    this.isLogged = this.authService.getIsLoggedIn();
     if (this.countInCart && this.countInCart > 1) {
       this.count = this.countInCart;
     }
